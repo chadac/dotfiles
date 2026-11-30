@@ -75,7 +75,17 @@ in
       home = {
         services.picom = {
           enable = true;
-          extraArgs = [ "--transparent-clipping" ];
+          settings = {
+            transparent-clipping = true;
+            # Browsers draw partially-transparent pixels (antialiasing, alpha
+            # compositing) that transparent-clipping would punch through.
+            transparent-clipping-exclude = [
+              "class_g = 'firefox'"
+              "class_g = 'Firefox'"
+              "class_g = 'Chromium-browser'"
+              "class_g = 'Google-chrome'"
+            ];
+          };
         };
       };
     };
