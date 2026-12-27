@@ -48,15 +48,15 @@ in
       };
     };
 
-    # Redshift: shifts screen color temperature warmer at night.
-    # Default-disabled; enable per-host with `apps.redshift.enable = true`
+    # Gammastep: shifts screen color temperature warmer at night.
+    # Default-disabled; enable per-host with `apps.gammastep.enable = true`
     # and override the placeholder latitude/longitude below.
-    apps.redshift = {
+    apps.gammastep = {
       inherit systems;
       tags = x11Tags;
       enable = lib.mkDefault false;
       home = { lib, ... }: {
-        services.redshift = {
+        services.gammastep = {
           enable = true;
           # Default coordinates — override per host if needed.
           latitude = lib.mkDefault 26.1418617;
