@@ -49,7 +49,11 @@ in {
 
         programs.nixcord = {
           enable = true;
-          discord.vencord.enable = true;
+          # nixcord replaced `discord.vencord.enable` with `clientMod`. Why: PR #114.
+          discord.electron = {
+            enable = true;
+            clientMod = "vencord";
+          };
 
           # Hide the Nitro/boost upsell UI via CSS. CSS is version-proof (unlike
           # plugin keys, a bad selector just does nothing rather than erroring).
